@@ -2857,3 +2857,38 @@ body { color: #242321; }
     gap: 1rem;
   }
 }
+
+/* TestForge playground */
+.atelier-tabs { flex-shrink: 0; max-width: 100%; }
+.atelier-console, .forge-panel { min-width: 0; }
+.forge-panel textarea {
+  width: 100%;
+  resize: vertical;
+  color: #fff3e6;
+  background: #24171d;
+  border: 1px solid var(--stroke-rose);
+  border-radius: 12px;
+  padding: .85rem;
+  font: .8rem/1.55 var(--font-mono);
+}
+.forge-panel p { color: #f5e6df; font-size: .86rem; }
+.forge-panel li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .48rem 0;
+  border-top: 1px solid var(--stroke-rose);
+  color: #fff8f1;
+  font-size: .88rem;
+}
+.forge-panel strong { margin-left: auto; color: #ffbbc1; }
+.forge-panel strong.passed { color: #a9efce; }
+.forge-panel .mini-chip.is-action { background: #f2cfb6; color: #482333; }
+@media (max-width: 1240px) {
+  .atelier-section .section-heading { flex-wrap: wrap; }
+}
+@media (max-width: 680px) {
+  .atelier-tabs { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 22px; }
+  .atelier-tab { padding: .65rem .15rem; justify-content: center; font-size: .77rem; gap: .3rem; }
+  .atelier-tab svg { flex-shrink: 0; }
+}

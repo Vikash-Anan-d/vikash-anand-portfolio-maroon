@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
+  FlaskConical,
   CheckCircle2,
   Cpu,
   ExternalLink,
@@ -19,7 +20,7 @@ interface InteractiveAtelierProps {
   onOpenProject: (project: Project) => void;
 }
 
-type LabTab = 'lingua' | 'grounded' | 'codebench';
+type LabTab = 'testforge' | 'lingua' | 'grounded' | 'codebench';
 
 const LINGUA_SAMPLES = [
   {
@@ -131,8 +132,80 @@ function evaluateGrounding(reference: string, candidate: string) {
   });
 }
 
+const loginSample = `<form>
+  <input type="email" name="email">
+  <button></button>
+  <a href="#help">Forgot password?</a>
+</form>`;
+
+const fixedLogin = `<form>
+  <input type="email" aria-label="Email">
+  <button>Sign in</button>
+  <a href="#help">Forgot password?</a>
+  <p id="help">Contact support</p>
+</form>`;
+
+function TestForgeLab() {
+  const [source, setSource] = useState(loginSample);
+  const checks = useMemo(() => {
+    const template = document.createElement('template');
+    template.innerHTML = source;
+    const root = template.content;
+    const email = root.querySelector<HTMLInputElement>('input[type="email"]');
+    const button = root.querySelector('button');
+    return [
+      { label: 'Email has a label', ok: Boolean(email?.getAttribute('aria-label')?.trim() ||
+        Array.from(email?.labels ?? []).some((label) => label.textContent?.trim())) },
+      { label: 'Button has a name', ok: Boolean(button?.textContent?.trim() ||
+        button?.getAttribute('aria-label')?.trim()) },
+      { label: 'Help link has a target', ok: Boolean(root.querySelector('a[href="#help"]') &&
+        root.getElementById('help')) },
+    ];
+  }, [source]);
+
+  return (
+    <div className="console-panel forge-panel">
+      <div className="console-topbar">
+        <label htmlFor="atelier-markup" className="console-status">LOGIN.HTML</label>
+        <span className="console-metric" role="status">
+          {checks.filter((check) => check.ok).length} / {checks.length} passed
+        </span>
+      </div>
+      <textarea
+        id="atelier-markup"
+        value={source}
+        onChange={(event) => setSource(event.target.value)}
+        rows={7}
+        spellCheck={false}
+        maxLength={6000}
+        aria-describedby="forge-hint"
+      />
+      <p id="forge-hint">Edit the form to test it instantly, or load the corrected example.</p>
+      <ul>
+        {checks.map(({ label, ok }) => (
+          <li key={label}>
+            {ok ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+            {label}
+            <strong className={ok ? 'passed' : ''}>{ok ? 'Pass' : 'Fail'}</strong>
+          </li>
+        ))}
+      </ul>
+      <div className="sample-switcher">
+        <button type="button" className="mini-chip is-action" onClick={() => setSource(fixedLogin)}>
+          <CheckCircle2 size={14} /> Load fixed sample
+        </button>
+        <button type="button" className="mini-chip" onClick={() => setSource(loginSample)}>
+          <RotateCcw size={13} /> Reset
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function InteractiveAtelier({ onOpenProject }: InteractiveAtelierProps) {
-  const [tab, setTab] = useState<LabTab>('lingua');
+  const [tab, setTab] = useState<LabTab>(() =>
+    new URLSearchParams(window.location.search).get('lab') === 'testforge' ? 'testforge' : 'lingua'
+  );
 
   // Lingua State
   const [linguaIdx, setLinguaIdx] = useState(0);
@@ -190,6 +263,7 @@ export function InteractiveAtelier({ onOpenProject }: InteractiveAtelierProps) {
 
   const activeProject = useMemo(() => {
     const idMap: Record<LabTab, string> = {
+      testforge: 'testforge-ai',
       lingua: 'lingua',
       grounded: 'grounded-or-not',
       codebench: 'codebench-ai',
@@ -237,6 +311,16 @@ export function InteractiveAtelier({ onOpenProject }: InteractiveAtelierProps) {
             <Terminal size={15} />
             <span>CodeBench AI</span>
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'testforge'}
+            className={`atelier-tab${tab === 'testforge' ? ' is-active' : ''}`}
+            onClick={() => setTab('testforge')}
+          >
+            <FlaskConical size={15} />
+            <span>TestForge AI</span>
+          </button>
         </div>
       </div>
 
@@ -254,7 +338,7 @@ export function InteractiveAtelier({ onOpenProject }: InteractiveAtelierProps) {
             ))}
           </ul>
 
-          {activeProject.observation && (
+          {activeProject.observation && tab !== 'testforge' && (
             <p className="atelier-note">
               <strong>Eval note:</strong> {activeProject.observation}
             </p>
@@ -266,6 +350,12 @@ export function InteractiveAtelier({ onOpenProject }: InteractiveAtelierProps) {
           )}
 
           <div className="atelier-actions">
+            {activeProject.demo && (
+              <a className="btn-rose-primary" href={activeProject.demo} target="_blank" rel="noreferrer">
+                <span>Open full lab</span>
+                <ExternalLink size={15} />
+              </a>
+            )}
             <button
               type="button"
               className="btn-rose-primary"
@@ -289,6 +379,7 @@ export function InteractiveAtelier({ onOpenProject }: InteractiveAtelierProps) {
         </div>
 
         <div className="atelier-console">
+          {tab === 'testforge' && <TestForgeLab />}
           {tab === 'lingua' && (
             <div className="console-panel" aria-label="Lingua live caption simulator">
               <div className="console-topbar">
