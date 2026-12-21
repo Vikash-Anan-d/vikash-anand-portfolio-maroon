@@ -30,6 +30,28 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'testforge-ai',
+    title: 'TestForge AI',
+    group: 'ai',
+    category: 'Software Testing & ML',
+    motif: 'testforge',
+    accent: '#874250',
+    secondaryAccent: '#e3b78d',
+    summary: 'Find HTML issues, fix the markup and compare test runs.',
+    purpose:
+      'I built TestForge AI to show exactly why a check failed. The public lab inspects HTML in your browser. The Windows app runs Playwright tests and can use a local Qwen model to draft test steps.',
+    tech: ['Python', 'TypeScript', 'FastAPI', 'Playwright', 'XGBoost', 'SQLite'],
+    features: [
+      'Check your own HTML for missing labels, duplicate IDs and broken page anchors',
+      'Jump to a failing element, edit the source and compare pass rates',
+      'Record browser actions and compare screenshots across test runs on Windows',
+    ],
+    observation:
+      'Try the login example. Five of eight checks pass initially. Load the fixed sample to see all eight pass.',
+    demo: 'https://testforge-team-staging.up.railway.app/',
+    repo: GITHUB_BASE + 'TestForge-AI',
+  },
+  {
     id: 'lingua',
     title: 'Lingua',
     group: 'ai',

@@ -68,6 +68,18 @@ function GenerativeRoseCover({
         strokeWidth="0.9"
       />
 
+      {motif === 'testforge' && (
+        <g stroke={`url(#stroke-${motif})`} fill="none" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M58 90h40m124 0h40M85 62h22m106 56h22" strokeDasharray="3 5" />
+          <path d="m100 100 60 32 60-32v14l-60 32-60-32z" strokeWidth="1.6" />
+          <path d="m100 78 60 32 60-32v14l-60 32-60-32z" strokeWidth="1.6" />
+          <path d="m100 69 60-33 60 33-60 32z" fill={accent} fillOpacity=".28" strokeWidth="2" />
+          <path d="m140 68 14 9 27-18" stroke={secondary} strokeWidth="5" />
+          <circle cx="54" cy="90" r="4" />
+          <circle cx="266" cy="90" r="4" />
+        </g>
+      )}
+
       {motif === 'lingua' && (
         <g stroke={`url(#stroke-${motif})`} fill="none">
           {Array.from({ length: 17 }).map((_, i) => {
@@ -268,7 +280,7 @@ export function ProjectGallery({
     <section id="work" className="gallery-section wrap reveal-section" aria-labelledby="work-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">CURATED ARCHIVE · 01 — 09</p>
+          <p className="eyebrow">CURATED ARCHIVE · 01 — {String(countAll).padStart(2, '0')}</p>
           <h2 id="work-title">
             Project gallery<span className="rose-dot">.</span>
           </h2>
@@ -446,7 +458,7 @@ export function ProjectGallery({
               <ChevronLeft size={18} />
             </button>
             <span className="spatial-counter" role="status" aria-live="polite">
-              0{centerIndex + 1} / 0{filteredProjects.length}
+              {String(centerIndex + 1).padStart(2, '0')} / {String(filteredProjects.length).padStart(2, '0')}
             </span>
             <button
               type="button"
@@ -557,8 +569,19 @@ export function ProjectGallery({
 
               {selectedProject.repo && (
                 <div className="modal-footer-actions">
+                  {selectedProject.demo && (
+                    <a
+                      className="btn-rose-primary"
+                      href={selectedProject.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>Try the live lab</span>
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
                   <a
-                    className="btn-rose-primary"
+                    className={selectedProject.demo ? 'btn-rose-ghost' : 'btn-rose-primary'}
                     href={selectedProject.repo}
                     target="_blank"
                     rel="noreferrer"

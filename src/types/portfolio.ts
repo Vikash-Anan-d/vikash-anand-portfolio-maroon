@@ -3,6 +3,7 @@ export type AtmosphereMode = 'petals' | 'sun' | 'rain' | 'snow' | 'auto';
 export type ProjectGroup = 'ai' | 'web';
 
 export type ProjectMotif =
+  | 'testforge'
   | 'lingua'
   | 'grounded'
   | 'vision'
@@ -28,6 +29,7 @@ export interface Project {
   observation?: string;
   review?: string;
   repo?: string;
+  demo?: string;
 }
 
 export interface FieldNote {
