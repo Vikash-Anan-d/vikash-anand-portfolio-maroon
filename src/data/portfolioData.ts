@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     ],
     observation:
       'Try the login example. Five of eight checks pass initially. Load the fixed sample to see all eight pass.',
-    demo: 'https://testforge-team-staging.up.railway.app/',
+    demo: 'https://vikash-anan-d.github.io/TestForge-AI/',
     repo: GITHUB_BASE + 'TestForge-AI',
   },
   {
@@ -71,6 +71,7 @@ export const PROJECTS: Project[] = [
     observation:
       'An early v6 test on two recordings found that turn boundaries, dates, and prices were sometimes wrong. The test documents that version only.',
     repo: GITHUB_BASE + 'lingua',
+    demo: 'https://vikash-anan-d.github.io/lingua/',
   },
   {
     id: 'grounded-or-not',
@@ -92,6 +93,7 @@ export const PROJECTS: Project[] = [
     observation:
       'The word-overlap heuristic can miss paraphrases and misread negations.',
     repo: GITHUB_BASE + 'grounded-or-not',
+    demo: 'https://vikash-anan-d.github.io/grounded-or-not/',
   },
   {
     id: 'visual-product-matcher',
